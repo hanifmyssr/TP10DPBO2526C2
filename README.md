@@ -1,6 +1,7 @@
-<!-- Dokumentasi proyek TP10 DPBO 2025/2026. -->
 # TP10 DPBO 2025/2026 - Aplikasi IT Services (PHP Native MVVM)
 
+## Janji
+Saya Muhammad Hanif Muyassar dengan NIM 2510593 mengerjakan Tugas Praktikum 8 dalam mata kuliah Desain dan Pemrograman Berorientasi Objek untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah dispesifikasikan. Aamiin.
 Aplikasi web sederhana bertema **IT Services** untuk mengelola data klien, karyawan IT, proyek, dan alokasi tim proyek. Dibangun dengan **PHP Native** menggunakan arsitektur **MVVM (Model-View-ViewModel)** dan **Pure HTML View** (template `.html` tanpa tag PHP).
 
 ## Tema
@@ -203,10 +204,10 @@ htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 
 ## Dokumentasi
 
-Rekaman layar (screen recording) demo aplikasi tersedia di `dokumentasi/1209 (1) (1).mov`.
 
-## Catatan Keamanan
 
-- Seluruh query menggunakan PDO prepared statement untuk mencegah SQL Injection.
-- Seluruh output ke View di-escape dengan `htmlspecialchars()` untuk mencegah XSS.
-- Foreign key menggunakan `ON DELETE RESTRICT` pada relasi klien-proyek dan karyawan-alokasi, serta `ON DELETE CASCADE` pada relasi proyek-alokasi.
+
+https://github.com/user-attachments/assets/84ffc8ae-27e5-4540-9d2b-4a7fac99a75b
+
+
+
