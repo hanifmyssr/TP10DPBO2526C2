@@ -1,12 +1,7 @@
-# TP10 DPBO 2025/2026 - Aplikasi IT Services (PHP Native MVVM)
+# TP10 DPBO 2025/2026 - Aplikasi IT Agency (PHP Native MVVM)
 
 ## Janji
-Saya Muhammad Hanif Muyassar dengan NIM 2510593 mengerjakan Tugas Praktikum 8 dalam mata kuliah Desain dan Pemrograman Berorientasi Objek untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah dispesifikasikan. Aamiin.
-Aplikasi web sederhana bertema **IT Services** untuk mengelola data klien, karyawan IT, proyek, dan alokasi tim proyek. Dibangun dengan **PHP Native** menggunakan arsitektur **MVVM (Model-View-ViewModel)** dan **Pure HTML View** (template `.html` tanpa tag PHP).
-
-## Tema
-
-Nusantara IT Services adalah perusahaan fiktif yang bergerak di bidang pembuatan software, agensi web, dan integrasi sistem. Aplikasi ini mencatat operasional bisnis mulai dari data klien, tim teknis, kontrak proyek, hingga penugasan anggota tim ke setiap proyek.
+Saya Muhammad Hanif Muyassar dengan NIM 2510593 mengerjakan Tugas Praktikum 10 dalam mata kuliah Desain dan Pemrograman Berorientasi Objek untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah dispesifikasikan. Aamiin.
 
 ## Fitur
 
