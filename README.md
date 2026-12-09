@@ -27,7 +27,8 @@ TP10DPBO2526C2/
 │   │   ├── config.php          # Konfigurasi koneksi database
 │   │   └── Database.php        # Class koneksi PDO
 │   ├── database/
-│   │   └── it_services.sql     # Skema + data contoh
+│   │   ├── it_services.sql     # Skema + data contoh
+│   │   └── dummy_data.sql      # Data tambahan untuk pengujian
 │   ├── Models/
 │   │   ├── Klien.php
 │   │   ├── KaryawanIT.php
@@ -49,7 +50,7 @@ TP10DPBO2526C2/
 │   │   └── alokasi_*.html
 │   └── index.php               # Front controller / routing
 ├── dokumentasi/
-│   └── README.md               # Petunjuk screen recording
+│   └── 1209 (1) (1).mov        # Screen recording demo aplikasi
 └── README.md
 ```
 
@@ -104,6 +105,48 @@ Database: `it_services` (MySQL/MariaDB).
 - `proyek_it` **1 - N** `alokasi_tim_proyek` melalui `alokasi_tim_proyek.id_proyek`.
 - `karyawan_it` **1 - N** `alokasi_tim_proyek` melalui `alokasi_tim_proyek.id_karyawan`.
 - `proyek_it` dan `karyawan_it` membentuk relasi **many-to-many** melalui tabel penghubung `alokasi_tim_proyek`.
+
+### Diagram Relasi
+
+```mermaid
+erDiagram
+    klien ||--o{ proyek_it : "1 klien memiliki banyak proyek"
+    proyek_it ||--o{ alokasi_tim_proyek : "1 proyek memiliki banyak alokasi"
+    karyawan_it ||--o{ alokasi_tim_proyek : "1 karyawan memiliki banyak alokasi"
+
+    klien {
+        VARCHAR id_klien PK
+        VARCHAR nama_perusahaan
+        VARCHAR nama_kontak
+        VARCHAR email
+        VARCHAR no_telepon
+    }
+
+    proyek_it {
+        VARCHAR id_proyek PK
+        VARCHAR id_klien FK
+        VARCHAR nama_proyek
+        DATE tanggal_mulai
+        DATE target_selesai
+        DECIMAL nilai_kontrak
+        VARCHAR status_proyek
+    }
+
+    karyawan_it {
+        VARCHAR id_karyawan PK
+        VARCHAR nama_karyawan
+        VARCHAR peran_keahlian
+        VARCHAR status_ketersediaan
+    }
+
+    alokasi_tim_proyek {
+        VARCHAR id_alokasi PK
+        VARCHAR id_proyek FK
+        VARCHAR id_karyawan FK
+        VARCHAR peran_di_proyek
+        INT jam_kerja_per_minggu
+    }
+```
 
 ## Konsep MVVM yang Digunakan
 
@@ -160,7 +203,7 @@ htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 
 ## Dokumentasi
 
-Rekaman layar (screen recording) demo aplikasi disimpan di folder `dokumentasi/`. Lihat `dokumentasi/README.md` untuk daftar skenario yang perlu direkam.
+Rekaman layar (screen recording) demo aplikasi tersedia di `dokumentasi/1209 (1) (1).mov`.
 
 ## Catatan Keamanan
 
