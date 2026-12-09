@@ -1,0 +1,27 @@
+<!-- Template daftar alokasi tim. -->
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h1>Alokasi Tim Proyek</h1>
+            <p>Penugasan karyawan IT ke proyek beserta peran dan jam kerja per minggu.</p>
+        </div>
+        <a class="btn btn-primary" href="index.php?page=alokasi&action=create">+ Tambah Alokasi</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Alokasi</th>
+                    <th>Proyek</th>
+                    <th>Karyawan</th>
+                    <th>Peran di Proyek</th>
+                    <th>Jam / Minggu</th>
+                    <th class="actions">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{rows}}
+            </tbody>
+        </table>
+    </div>
+</section>

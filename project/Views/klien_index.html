@@ -1,0 +1,27 @@
+<!-- Template daftar klien. -->
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h1>Data Klien</h1>
+            <p>Master data perusahaan dan kontak yang bekerja sama.</p>
+        </div>
+        <a class="btn btn-primary" href="index.php?page=klien&action=create">+ Tambah Klien</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Klien</th>
+                    <th>Perusahaan</th>
+                    <th>Kontak</th>
+                    <th>Email</th>
+                    <th>Telepon</th>
+                    <th class="actions">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{rows}}
+            </tbody>
+        </table>
+    </div>
+</section>

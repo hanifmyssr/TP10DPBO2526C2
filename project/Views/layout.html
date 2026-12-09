@@ -1,0 +1,112 @@
+<!-- Layout utama: header, navigasi, konten, dan footer. -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - IT Agency</title>
+    <style>
+        :root {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --ink: #1f2937;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --danger: #dc2626;
+            --radius: 14px;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--ink); }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .topbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 32px; background: #0f172a; color: #fff; position: sticky; top: 0; z-index: 10; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo { width: 42px; height: 42px; display: grid; place-items: center; background: linear-gradient(135deg, #3b82f6, #06b6d4); border-radius: 12px; font-weight: 700; }
+        .brand strong { display: block; font-size: 15px; }
+        .brand small { color: #94a3b8; font-size: 12px; }
+        .topbar nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        .topbar nav a { color: #cbd5e1; padding: 9px 14px; border-radius: 10px; font-size: 14px; }
+        .topbar nav a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none; }
+        .topbar nav a.active { background: #2563eb; color: #fff; }
+        .container { max-width: 1180px; margin: 28px auto 60px; padding: 0 20px; }
+        .hero { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 20px; padding: 32px; box-shadow: var(--shadow); }
+        .hero h1 { margin: 6px 0 10px; font-size: 28px; }
+        .hero p { margin: 0; color: #cbd5e1; max-width: 640px; }
+        .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; color: #93c5fd; margin: 0; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 22px 0; }
+        .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); color: var(--ink); transition: 0.2s; }
+        .stat-card:hover { text-decoration: none; transform: translateY(-2px); }
+        .stat-label { color: var(--muted); font-size: 13px; }
+        .stat-card strong { font-size: 32px; }
+        .stat-link { color: var(--primary); font-size: 13px; margin-top: 6px; }
+        .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+        .panel + .panel { margin-top: 22px; }
+        .panel-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+        .panel-head h1, .panel-head h2 { margin: 0 0 4px; font-size: 22px; }
+        .panel-head p { margin: 0; color: var(--muted); font-size: 14px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+        th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #f8fafc; }
+        tbody tr:hover { background: #f8fafc; }
+        .code { display: inline-block; padding: 4px 8px; border-radius: 8px; background: #eef2ff; color: #3730a3; font-size: 12px; font-weight: 600; }
+        .actions { white-space: nowrap; text-align: right; }
+        .actions a { margin-left: 6px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+        .btn:hover { text-decoration: none; border-color: #cbd5e1; background: #f8fafc; }
+        .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+        .btn-danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+        .btn-danger:hover { background: #fee2e2; border-color: #fca5a5; }
+        .btn-sm { padding: 7px 11px; font-size: 13px; }
+        .flash { padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 18px; border: 1px solid transparent; }
+        .flash-success { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+        .flash-error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .form-field { display: flex; flex-direction: column; gap: 6px; }
+        .form-field.full { grid-column: 1 / -1; }
+        label { font-size: 13px; font-weight: 600; color: #374151; }
+        input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; font-family: inherit; background: #fff; color: var(--ink); }
+        input:focus, select:focus { outline: 2px solid #bfdbfe; border-color: var(--primary); }
+        input[readonly] { background: #f1f5f9; color: var(--muted); }
+        .form-actions { grid-column: 1 / -1; display: flex; gap: 10px; padding-top: 6px; }
+        .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+        .flow-item { border: 1px dashed #cbd5e1; border-radius: 12px; padding: 16px; background: #f8fafc; }
+        .flow-item strong { display: block; margin-bottom: 6px; }
+        .flow-item p { margin: 0; color: var(--muted); font-size: 13px; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #eef2ff; color: #3730a3; }
+        .footer { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; padding: 22px 32px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+        @media (max-width: 720px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .topbar { padding: 14px 18px; }
+            .container { margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <strong>IT Agency</strong>
+        </div>
+        <nav>
+            <a class="{{nav_dashboard}}" href="index.php">Dashboard</a>
+            <a class="{{nav_klien}}" href="index.php?page=klien">Klien</a>
+            <a class="{{nav_karyawan}}" href="index.php?page=karyawan">Karyawan IT</a>
+            <a class="{{nav_proyek}}" href="index.php?page=proyek">Proyek IT</a>
+            <a class="{{nav_alokasi}}" href="index.php?page=alokasi">Alokasi Tim</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {{flash}}
+        {{content}}
+    </main>
+
+    <footer class="footer">
+        <span>TP10DPBO2526</span>
+    </footer>
+</body>
+</html>

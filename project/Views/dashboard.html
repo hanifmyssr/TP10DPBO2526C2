@@ -1,0 +1,59 @@
+<!-- Template dashboard: ringkasan data. -->
+<section class="hero">
+    <div>
+        <p class="eyebrow">Dashboard Operasional</p>
+        <h1>Selamat datang di IT Agency</h1>
+        <p>Kelola data klien, tim teknis, proyek, dan alokasi kerja dalam satu aplikasi sederhana.</p>
+    </div>
+    <a class="btn btn-primary" href="index.php?page=proyek&action=create">+ Proyek Baru</a>
+</section>
+
+<section class="stat-grid">
+    <a class="stat-card" href="index.php?page=klien">
+        <span class="stat-label">Total Klien</span>
+        <strong>{{total_klien}}</strong>
+        <span class="stat-link">Kelola klien &rarr;</span>
+    </a>
+    <a class="stat-card" href="index.php?page=karyawan">
+        <span class="stat-label">Karyawan IT</span>
+        <strong>{{total_karyawan}}</strong>
+        <span class="stat-link">Kelola tim &rarr;</span>
+    </a>
+    <a class="stat-card" href="index.php?page=proyek">
+        <span class="stat-label">Proyek IT</span>
+        <strong>{{total_proyek}}</strong>
+        <span class="stat-link">Kelola proyek &rarr;</span>
+    </a>
+    <a class="stat-card" href="index.php?page=alokasi">
+        <span class="stat-label">Alokasi Tim</span>
+        <strong>{{total_alokasi}}</strong>
+        <span class="stat-link">Kelola alokasi &rarr;</span>
+    </a>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>Alur Data Operasional</h2>
+            <p>Empat tabel utama yang saling terhubung untuk mendukung bisnis layanan IT.</p>
+        </div>
+    </div>
+    <div class="flow">
+        <div class="flow-item">
+            <strong>1. Klien</strong>
+            <p>Master data perusahaan atau individu pemesan jasa layanan IT.</p>
+        </div>
+        <div class="flow-item">
+            <strong>2. Karyawan IT</strong>
+            <p>Data internal talenta teknis beserta keahlian dan ketersediaannya.</p>
+        </div>
+        <div class="flow-item">
+            <strong>3. Proyek IT</strong>
+            <p>Kontrak proyek yang dimiliki oleh satu klien dan memiliki nilai serta status.</p>
+        </div>
+        <div class="flow-item">
+            <strong>4. Alokasi Tim</strong>
+            <p>Tabel penghubung many-to-many antara proyek dan karyawan.</p>
+        </div>
+    </div>
+</section>

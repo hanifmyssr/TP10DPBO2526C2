@@ -1,0 +1,28 @@
+<!-- Template daftar proyek IT. -->
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h1>Data Proyek IT</h1>
+            <p>Kontrak proyek yang dikerjakan untuk setiap klien.</p>
+        </div>
+        <a class="btn btn-primary" href="index.php?page=proyek&action=create">+ Tambah Proyek</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Proyek</th>
+                    <th>Nama Proyek</th>
+                    <th>Klien</th>
+                    <th>Periode</th>
+                    <th>Nilai Kontrak</th>
+                    <th>Status</th>
+                    <th class="actions">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{rows}}
+            </tbody>
+        </table>
+    </div>
+</section>

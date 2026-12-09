@@ -1,0 +1,62 @@
+<!-- Template form tambah/edit proyek IT. -->
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h1>{{form_title}}</h1>
+            <p>{{form_desc}}</p>
+        </div>
+        <a class="btn" href="{{cancel_url}}">Kembali</a>
+    </div>
+
+    {{error}}
+
+    <form method="post" action="index.php?page=proyek&action=save" class="form-grid">
+        <input type="hidden" name="mode" value="{{mode}}">
+        <input type="hidden" name="original_id" value="{{original_id}}">
+
+        <div class="form-field">
+            <label for="id_proyek">ID Proyek</label>
+            <input type="text" id="id_proyek" name="id_proyek" value="{{id_proyek}}" placeholder="PRJ-2601" maxlength="10" {{id_readonly}} required>
+        </div>
+
+        <div class="form-field">
+            <label for="id_klien">Klien</label>
+            <select id="id_klien" name="id_klien" required>
+                <option value="">-- Pilih Klien --</option>
+                {{klien_options}}
+            </select>
+        </div>
+
+        <div class="form-field full">
+            <label for="nama_proyek">Nama Proyek</label>
+            <input type="text" id="nama_proyek" name="nama_proyek" value="{{nama_proyek}}" placeholder="E-Commerce App" maxlength="150" required>
+        </div>
+
+        <div class="form-field">
+            <label for="tanggal_mulai">Tanggal Mulai</label>
+            <input type="date" id="tanggal_mulai" name="tanggal_mulai" value="{{tanggal_mulai}}" required>
+        </div>
+
+        <div class="form-field">
+            <label for="target_selesai">Target Selesai</label>
+            <input type="date" id="target_selesai" name="target_selesai" value="{{target_selesai}}" required>
+        </div>
+
+        <div class="form-field">
+            <label for="nilai_kontrak">Nilai Kontrak (Rp)</label>
+            <input type="number" id="nilai_kontrak" name="nilai_kontrak" value="{{nilai_kontrak}}" step="0.01" min="0" required>
+        </div>
+
+        <div class="form-field">
+            <label for="status_proyek">Status Proyek</label>
+            <select id="status_proyek" name="status_proyek" required>
+                {{status_options}}
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a class="btn" href="{{cancel_url}}">Batal</a>
+        </div>
+    </form>
+</section>

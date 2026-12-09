@@ -1,0 +1,13 @@
+<!-- Template baris tabel proyek IT. -->
+<tr>
+    <td><span class="code">{{id}}</span></td>
+    <td>{{nama_proyek}}</td>
+    <td>{{nama_perusahaan}}</td>
+    <td>{{periode}}</td>
+    <td>{{nilai_kontrak}}</td>
+    <td><span class="badge">{{status}}</span></td>
+    <td class="actions">
+        <a class="btn btn-sm" href="{{edit_url}}">Edit</a>
+        <a class="btn btn-sm btn-danger" href="{{delete_url}}" onclick="return confirm('Hapus proyek ini beserta alokasi timnya?');">Hapus</a>
+    </td>
+</tr>

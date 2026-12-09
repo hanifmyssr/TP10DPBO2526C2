@@ -1,0 +1,44 @@
+<!-- Template form tambah/edit karyawan IT. -->
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h1>{{form_title}}</h1>
+            <p>{{form_desc}}</p>
+        </div>
+        <a class="btn" href="{{cancel_url}}">Kembali</a>
+    </div>
+
+    {{error}}
+
+    <form method="post" action="index.php?page=karyawan&action=save" class="form-grid">
+        <input type="hidden" name="mode" value="{{mode}}">
+        <input type="hidden" name="original_id" value="{{original_id}}">
+
+        <div class="form-field">
+            <label for="id_karyawan">ID Karyawan</label>
+            <input type="text" id="id_karyawan" name="id_karyawan" value="{{id_karyawan}}" placeholder="EMP-101" maxlength="10" {{id_readonly}} required>
+        </div>
+
+        <div class="form-field">
+            <label for="nama_karyawan">Nama Karyawan</label>
+            <input type="text" id="nama_karyawan" name="nama_karyawan" value="{{nama_karyawan}}" placeholder="Nama lengkap" maxlength="100" required>
+        </div>
+
+        <div class="form-field">
+            <label for="peran_keahlian">Peran / Keahlian</label>
+            <input type="text" id="peran_keahlian" name="peran_keahlian" value="{{peran_keahlian}}" placeholder="Fullstack Developer" maxlength="50" required>
+        </div>
+
+        <div class="form-field">
+            <label for="status_ketersediaan">Status Ketersediaan</label>
+            <select id="status_ketersediaan" name="status_ketersediaan" required>
+                {{status_options}}
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a class="btn" href="{{cancel_url}}">Batal</a>
+        </div>
+    </form>
+</section>

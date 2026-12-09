@@ -1,0 +1,53 @@
+<!-- Template form tambah/edit alokasi tim. -->
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h1>{{form_title}}</h1>
+            <p>{{form_desc}}</p>
+        </div>
+        <a class="btn" href="{{cancel_url}}">Kembali</a>
+    </div>
+
+    {{error}}
+
+    <form method="post" action="index.php?page=alokasi&action=save" class="form-grid">
+        <input type="hidden" name="mode" value="{{mode}}">
+        <input type="hidden" name="original_id" value="{{original_id}}">
+
+        <div class="form-field">
+            <label for="id_alokasi">ID Alokasi</label>
+            <input type="text" id="id_alokasi" name="id_alokasi" value="{{id_alokasi}}" placeholder="ALK-001" maxlength="10" {{id_readonly}} required>
+        </div>
+
+        <div class="form-field">
+            <label for="id_proyek">Proyek</label>
+            <select id="id_proyek" name="id_proyek" required>
+                <option value="">-- Pilih Proyek --</option>
+                {{proyek_options}}
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="id_karyawan">Karyawan IT</label>
+            <select id="id_karyawan" name="id_karyawan" required>
+                <option value="">-- Pilih Karyawan --</option>
+                {{karyawan_options}}
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="peran_di_proyek">Peran di Proyek</label>
+            <input type="text" id="peran_di_proyek" name="peran_di_proyek" value="{{peran_di_proyek}}" placeholder="Lead Developer" maxlength="50" required>
+        </div>
+
+        <div class="form-field">
+            <label for="jam_kerja_per_minggu">Jam Kerja per Minggu</label>
+            <input type="number" id="jam_kerja_per_minggu" name="jam_kerja_per_minggu" value="{{jam_kerja_per_minggu}}" min="0" max="168" step="1" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a class="btn" href="{{cancel_url}}">Batal</a>
+        </div>
+    </form>
+</section>

@@ -1,0 +1,47 @@
+<!-- Template form tambah/edit klien. -->
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h1>{{form_title}}</h1>
+            <p>{{form_desc}}</p>
+        </div>
+        <a class="btn" href="{{cancel_url}}">Kembali</a>
+    </div>
+
+    {{error}}
+
+    <form method="post" action="index.php?page=klien&action=save" class="form-grid">
+        <input type="hidden" name="mode" value="{{mode}}">
+        <input type="hidden" name="original_id" value="{{original_id}}">
+
+        <div class="form-field">
+            <label for="id_klien">ID Klien</label>
+            <input type="text" id="id_klien" name="id_klien" value="{{id_klien}}" placeholder="KLN-001" maxlength="10" {{id_readonly}} required>
+        </div>
+
+        <div class="form-field">
+            <label for="nama_perusahaan">Nama Perusahaan</label>
+            <input type="text" id="nama_perusahaan" name="nama_perusahaan" value="{{nama_perusahaan}}" placeholder="PT Contoh Sejahtera" maxlength="100" required>
+        </div>
+
+        <div class="form-field">
+            <label for="nama_kontak">Nama Kontak</label>
+            <input type="text" id="nama_kontak" name="nama_kontak" value="{{nama_kontak}}" placeholder="Nama penanggung jawab" maxlength="100" required>
+        </div>
+
+        <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{email}}" placeholder="kontak@perusahaan.com" maxlength="100" required>
+        </div>
+
+        <div class="form-field">
+            <label for="no_telepon">No Telepon</label>
+            <input type="text" id="no_telepon" name="no_telepon" value="{{no_telepon}}" placeholder="021-5550101" maxlength="20" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a class="btn" href="{{cancel_url}}">Batal</a>
+        </div>
+    </form>
+</section>

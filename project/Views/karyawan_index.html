@@ -1,0 +1,26 @@
+<!-- Template daftar karyawan IT. -->
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h1>Data Karyawan IT</h1>
+            <p>Daftar talenta teknis internal beserta keahlian dan status ketersediaan.</p>
+        </div>
+        <a class="btn btn-primary" href="index.php?page=karyawan&action=create">+ Tambah Karyawan</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Karyawan</th>
+                    <th>Nama</th>
+                    <th>Peran / Keahlian</th>
+                    <th>Status</th>
+                    <th class="actions">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{rows}}
+            </tbody>
+        </table>
+    </div>
+</section>

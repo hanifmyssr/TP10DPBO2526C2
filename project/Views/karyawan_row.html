@@ -1,0 +1,11 @@
+<!-- Template baris tabel karyawan IT. -->
+<tr>
+    <td><span class="code">{{id}}</span></td>
+    <td>{{nama_karyawan}}</td>
+    <td>{{peran_keahlian}}</td>
+    <td><span class="badge">{{status}}</span></td>
+    <td class="actions">
+        <a class="btn btn-sm" href="{{edit_url}}">Edit</a>
+        <a class="btn btn-sm btn-danger" href="{{delete_url}}" onclick="return confirm('Hapus data karyawan ini?');">Hapus</a>
+    </td>
+</tr>
